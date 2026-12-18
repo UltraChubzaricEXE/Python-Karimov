@@ -1,0 +1,49 @@
+{% extends "main/base.html" %}
+{% block title %}Тренировки{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Тренировки</h1>
+  <p><a class="btn" href="{% url 'workout_create' %}">+ Добавить тренировку</a></p>
+  <form method="get" style="margin-bottom:12px;">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;">
+      <div style="flex:1;min-width:180px;">
+        <label>Тренер</label>
+        <select name="trainer">
+          <option value="">Все тренеры</option>
+          {% for t in trainers %}
+            <option value="{{ t.pk }}" {% if request.GET.trainer == t.pk|stringformat:"s" %}selected{% endif %}>{{ t.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div style="flex:1;min-width:140px;">
+        <label>Тип</label>
+        <select name="dt">
+          <option value="">Все</option>
+          <option value="individual" {% if request.GET.dt == "individual" %}selected{% endif %}>Индивидуальная</option>
+          <option value="group" {% if request.GET.dt == "group" %}selected{% endif %}>Групповая</option>
+        </select>
+      </div>
+      <button class="btn" type="submit">Фильтровать</button>
+    </div>
+  </form>
+  <table>
+    <tr><th>Название</th><th>Тренер</th><th>Тип</th><th>Дата и время</th><th>Мест</th><th>Действия</th></tr>
+    {% for w in workouts %}
+    <tr>
+      <td><a href="{% url 'workout_detail' w.pk %}">{{ w.title }}</a></td>
+      <td>{{ w.trainer.name }}</td>
+      <td>{{ w.get_dt_display }}</td>
+      <td>{{ w.date_time|date:"d.m.Y H:i" }}</td>
+      <td>{{ w.places_left }}/{{ w.max_clients }}</td>
+      <td>
+        <a class="btn secondary" href="{% url 'workout_update' w.pk %}">Изменить</a>
+        <a class="btn danger" href="{% url 'workout_delete' w.pk %}">Удалить</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6">Нет тренировок.</td></tr>
+    {% endfor %}
+  </table>
+  {% include "main/_pagination.html" with page_obj=page_obj %}
+</div>
+{% endblock %}

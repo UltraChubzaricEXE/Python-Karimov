@@ -1,0 +1,42 @@
+{% extends "main/base.html" %}
+{% block title %}{{ client.name }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>{{ client.name }}</h1>
+  <p>Email: {{ client.email }}<br>Телефон: {{ client.phone|default:"—" }}<br>
+     Регистрация: {{ client.registered_at|date:"d.m.Y H:i" }}</p>
+  <p>
+    <a class="btn secondary" href="{% url 'client_update' client.pk %}">Изменить</a>
+    <a class="btn danger" href="{% url 'client_delete' client.pk %}">Удалить</a>
+    <a class="btn gray" href="{% url 'client_list' %}">К списку</a>
+  </p>
+</div>
+<div class="card">
+  <h2>Абонементы ({{ subscriptions|length }})</h2>
+  <table>
+    <tr><th>Тип</th><th>Цена</th><th>Начало</th><th>Окончание</th><th>Статус</th><th>Действителен</th></tr>
+    {% for s in subscriptions %}
+    <tr>
+      <td>{{ s.type }}</td><td>{{ s.price }} ₽</td>
+      <td>{{ s.start_date|date:"d.m.Y" }}</td><td>{{ s.end_date|date:"d.m.Y" }}</td>
+      <td>{{ s.get_status_display }}</td>
+      <td>{% if s.is_valid %}✅{% else %}❌{% endif %}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="6">Нет абонементов.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+<div class="card">
+  <h2>Тренировки ({{ workouts|length }})</h2>
+  <table>
+    <tr><th>Название</th><th>Тренер</th><th>Дата</th></tr>
+    {% for w in workouts %}
+    <tr><td><a href="{% url 'workout_detail' w.pk %}">{{ w.title }}</a></td>
+        <td>{{ w.trainer.name }}</td><td>{{ w.date_time|date:"d.m.Y H:i" }}</td></tr>
+    {% empty %}
+    <tr><td colspan="3">Не записан на тренировки.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

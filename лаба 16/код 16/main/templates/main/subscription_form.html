@@ -1,0 +1,16 @@
+{% extends "main/base.html" %}
+{% block title %}Абонемент — форма{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>{% if mode == "create" %}Добавить абонемент{% else %}Изменить абонемент{% endif %}</h1>
+  {% if form.non_field_errors %}
+    <div class="err">{{ form.non_field_errors }}</div>
+  {% endif %}
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn" type="submit">Сохранить</button>
+    <a class="btn gray" href="{% url 'subscription_list' %}">Отмена</a>
+  </form>
+</div>
+{% endblock %}

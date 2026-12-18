@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>{% block title %}Фитнес-центр{% endblock %}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --brand: #2f6fed; --bg: #f4f6fb; --card: #fff; --text: #1c2430; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+         background: var(--bg); color: var(--text); }
+  header { background:#fff; border-bottom:1px solid #e3e7f0; padding:12px 24px;
+           display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+  header .logo { font-weight:700; color:var(--brand); font-size:18px; }
+  nav { display:flex; gap:14px; flex-wrap:wrap; }
+  nav a { color:#3a4556; text-decoration:none; padding:4px 8px; border-radius:6px; }
+  nav a:hover { background:#eef2fb; color:var(--brand); }
+  .user { margin-left:auto; font-size:14px; color:#5a6577; }
+  .container { max-width:1100px; margin:24px auto; padding:0 20px; }
+  .card { background:var(--card); border:1px solid #e3e7f0; border-radius:12px;
+          padding:20px; margin-bottom:20px; }
+  h1 { font-size:24px; margin:0 0 14px; }
+  h2 { font-size:18px; margin:0 0 10px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid #eef0f5; }
+  th { background:#f8f9fd; color:#3a4556; font-weight:600; }
+  a { color:var(--brand); }
+  .btn { display:inline-block; background:var(--brand); color:#fff; border:0;
+         padding:8px 14px; border-radius:8px; text-decoration:none; font-size:14px;
+         cursor:pointer; margin:2px; }
+  .btn.secondary { background:#eef2fb; color:var(--brand); }
+  .btn.danger { background:#e5484d; }
+  .btn.gray { background:#eef0f5; color:#3a4556; }
+  label { display:block; margin:10px 0 4px; font-size:14px; font-weight:600; }
+  input, select, textarea { width:100%; padding:8px 10px; border:1px solid #d7dce6;
+         border-radius:8px; font-size:14px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px; }
+  .stat { background:#fff; border:1px solid #e3e7f0; border-radius:12px; padding:16px; }
+  .stat .val { font-size:26px; font-weight:700; color:var(--brand); }
+  .stat .lbl { color:#5a6577; font-size:13px; }
+  .pagination { margin:14px 0; }
+  .pagination a, .pagination span { margin-right:6px; }
+  .err { color:#e5484d; font-size:13px; }
+  .sub { color:#5a6577; font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🏋️ Фитнес-центр</div>
+  <nav>
+    <a href="{% url 'index' %}">Главная</a>
+    <a href="{% url 'client_list' %}">Клиенты</a>
+    <a href="{% url 'subscription_list' %}">Абонементы</a>
+    <a href="{% url 'workout_list' %}">Тренировки</a>
+    <a href="{% url 'statistics' %}">Статистика</a>
+    <a href="{% url 'admin:index' %}">Админ</a>
+  </nav>
+  <div class="user">
+    {% if user.is_authenticated %}
+      {{ user.username }} ({% if user.is_staff %}администратор{% else %}клиент{% endif %})
+      [ {% if user.is_authenticated %}<a href="{% url 'logout' %}">Выход</a>{% endif %} ]
+    {% else %}
+      <a href="{% url 'login' %}">Вход</a>
+    {% endif %}
+  </div>
+</header>
+<div class="container">
+  {% block content %}{% endblock %}
+</div>
+</body>
+</html>

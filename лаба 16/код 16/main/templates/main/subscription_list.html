@@ -1,0 +1,36 @@
+{% extends "main/base.html" %}
+{% block title %}Абонементы{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Абонементы</h1>
+  <p><a class="btn" href="{% url 'subscription_create' %}">+ Добавить абонемент</a></p>
+  <form method="get" style="margin-bottom:12px;">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;">
+      <div style="flex:2;min-width:180px;"><label>Поиск</label>{{ form.q }}</div>
+      <div style="flex:1;min-width:120px;"><label>Статус</label>{{ form.status }}</div>
+      <div style="flex:1;min-width:140px;"><label>Сортировка</label>{{ form.sort }}</div>
+      <button class="btn" type="submit">Применить</button>
+    </div>
+  </form>
+  <table>
+    <tr><th>Клиент</th><th>Тип</th><th>Цена</th><th>Начало</th><th>Окончание</th><th>Статус</th><th>Действия</th></tr>
+    {% for s in subscriptions %}
+    <tr>
+      <td><a href="{% url 'client_detail' s.client.pk %}">{{ s.client.name }}</a></td>
+      <td>{{ s.type }}</td>
+      <td>{{ s.price }} ₽</td>
+      <td>{{ s.start_date|date:"d.m.Y" }}</td>
+      <td>{{ s.end_date|date:"d.m.Y" }}</td>
+      <td><span class="badge">{{ s.get_status_display }}</span></td>
+      <td>
+        <a class="btn secondary" href="{% url 'subscription_update' s.pk %}">Изменить</a>
+        <a class="btn danger" href="{% url 'subscription_delete' s.pk %}">Удалить</a>
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="7">Нет абонементов.</td></tr>
+    {% endfor %}
+  </table>
+  {% include "main/_pagination.html" with page_obj=page_obj %}
+</div>
+{% endblock %}

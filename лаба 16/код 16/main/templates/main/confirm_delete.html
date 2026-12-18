@@ -1,0 +1,13 @@
+{% extends "main/base.html" %}
+{% block title %}Подтверждение удаления{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Удалить объект?</h1>
+  <p>Вы действительно хотите удалить <strong>{{ object }}</strong>?</p>
+  <form method="post">
+    {% csrf_token %}
+    <button class="btn danger" type="submit">Да, удалить</button>
+    <a class="btn gray" href="javascript:history.back()">Отмена</a>
+  </form>
+</div>
+{% endblock %}

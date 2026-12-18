@@ -1,0 +1,26 @@
+{% extends "main/base.html" %}
+{% block title %}Фитнес-центр — главная{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Система управления фитнес-центром</h1>
+  <p>Вариант 8. Клиенты, тренеры, абонементы и тренировки. Веб-приложение на базе Django с CRUD, поиском, фильтрацией, сортировкой, пагинацией, аутентификацией и разграничением доступа.</p>
+  <p>
+    <a class="btn" href="{% url 'client_list' %}">Клиенты</a>
+    <a class="btn" href="{% url 'subscription_list' %}">Абонементы</a>
+    <a class="btn" href="{% url 'workout_list' %}">Тренировки</a>
+    <a class="btn secondary" href="{% url 'statistics' %}">Статистика</a>
+    <a class="btn gray" href="{% url 'admin:index' %}">Административная панель</a>
+  </p>
+</div>
+<div class="grid">
+  <div class="stat"><div class="val">{{ workout_count }}</div><div class="lbl">Тренировок</div></div>
+  <div class="stat"><div class="val">{{ client_count }}</div><div class="lbl">Клиентов</div></div>
+  <div class="stat"><div class="val">{{ trainer_count }}</div><div class="lbl">Тренеров</div></div>
+  <div class="stat"><div class="val">{{ active_subs }}</div><div class="lbl">Активных абонементов</div></div>
+</div>
+<div class="card">
+  <p class="sub">Текущий пользователь:
+    {% if user.is_authenticated %}{{ user.username }}{% else %}гость{% endif %}.
+    Создание, изменение и удаление объектов доступно только администратору.</p>
+</div>
+{% endblock %}

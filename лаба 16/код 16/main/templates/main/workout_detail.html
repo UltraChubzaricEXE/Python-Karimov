@@ -1,0 +1,30 @@
+{% extends "main/base.html" %}
+{% block title %}{{ workout.title }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>{{ workout.title }}</h1>
+  <p>
+    Тренер: <a href="{% url 'workout_list' %}?trainer={{ workout.trainer.pk }}">{{ workout.trainer.name }}</a><br>
+    Тип: {{ workout.get_dt_display }}<br>
+    Дата и время: {{ workout.date_time|date:"d.m.Y H:i" }}<br>
+    Длительность: {{ workout.duration_min }} мин<br>
+    Мест: {{ workout.places_left }}/{{ workout.max_clients }}
+  </p>
+  <p>
+    <a class="btn" href="{% url 'workout_enroll' workout.pk %}">Записать клиента</a>
+    <a class="btn secondary" href="{% url 'workout_update' workout.pk %}">Изменить</a>
+    <a class="btn danger" href="{% url 'workout_delete' workout.pk %}">Удалить</a>
+  </p>
+</div>
+<div class="card">
+  <h2>Записанные клиенты ({{ workout.clients.count }})</h2>
+  <table>
+    <tr><th>Имя</th><th>Email</th></tr>
+    {% for c in workout.clients.all %}
+    <tr><td><a href="{% url 'client_detail' c.pk %}">{{ c.name }}</a></td><td>{{ c.email }}</td></tr>
+    {% empty %}
+    <tr><td colspan="2">Пока никто не записан.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

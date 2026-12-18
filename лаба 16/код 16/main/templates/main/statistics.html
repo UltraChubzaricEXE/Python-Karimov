@@ -1,0 +1,25 @@
+{% extends "main/base.html" %}
+{% block title %}Статистика{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Статистика фитнес-центра</h1>
+  <div class="grid">
+    <div class="stat"><div class="val">{{ total_workouts }}</div><div class="lbl">Всего тренировок</div></div>
+    <div class="stat"><div class="val">{{ active_subs }}</div><div class="lbl">Активных абонементов</div></div>
+    <div class="stat"><div class="val">{{ frozen_subs }}</div><div class="lbl">Замороженных</div></div>
+    <div class="stat"><div class="val">{{ avg_price|default_if_none:"—" }} ₽</div><div class="lbl">Средняя цена абонемента</div></div>
+  </div>
+  <br>
+  <h2>Тренер-лидер по числу тренировок</h2>
+  <p>{% if popular_trainer %}<strong>{{ popular_trainer.name }}</strong> — {{ popular_trainer.cnt }} тренировок{% else %}нет данных{% endif %}</p>
+  <h2>Тренировки по типу</h2>
+  <table>
+    <tr><th>Тип</th><th>Количество</th></tr>
+    {% for row in train_per_type %}
+    <tr><td>{{ row.dt }}</td><td>{{ row.cnt }}</td></tr>
+    {% empty %}
+    <tr><td colspan="2">Нет данных</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}
